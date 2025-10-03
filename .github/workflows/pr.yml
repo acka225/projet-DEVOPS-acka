@@ -1,0 +1,41 @@
+name: 🔄 Create Pull Request
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  create-pr:
+    name: 📝 Créer PR automatique
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v3
+        with:
+          ref: develop
+
+      - name: 📋 Create Pull Request
+        uses: peter-evans/create-pull-request@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: develop
+          base: main
+          title: "🔄 Synchronisation develop → main [Automated]"
+          body: |
+            ## 📦 Pull Request Automatique
+            
+            Cette PR a été générée automatiquement après un push sur la branche `develop`.
+            
+            ### ✅ Validations requises:
+            - [ ] Tests unitaires passants
+            - [ ] Code linté sans erreurs
+            - [ ] Build réussi
+            
+            ### 🔍 Changes détectés:
+            - Dernier commit: ${{ github.sha }}
+            - Auteur: ${{ github.actor }}
+            
+            *Cette PR sera fusionnée automatiquement si tous les tests passent.*
+          labels: "automated-pr,ci-cd"
+          assignees: ${{ github.actor }}

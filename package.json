@@ -1,0 +1,25 @@
+{
+  "name": "projet-devops-acka",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acka225/projet-DEVOPS-acka.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/acka225/projet-DEVOPS-acka/issues"
+  },
+  "homepage": "https://github.com/acka225/projet-DEVOPS-acka#readme",
+  "devDependencies": {
+    "jest": "^30.2.0"
+  }
+}
